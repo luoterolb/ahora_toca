@@ -1,0 +1,130 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "default": "Personal"
+    },
+    "item_type": {
+      "type": "string",
+      "enum": [
+        "task",
+        "reminder"
+      ],
+      "default": "task"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "todo",
+        "done",
+        "archived"
+      ],
+      "default": "todo"
+    },
+    "priority_score": {
+      "type": "number",
+      "default": 0
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium"
+    },
+    "importance": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "estimated_minutes": {
+      "type": "number"
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false
+    },
+    "postponed": {
+      "type": "boolean",
+      "default": false
+    },
+    "postponed_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
